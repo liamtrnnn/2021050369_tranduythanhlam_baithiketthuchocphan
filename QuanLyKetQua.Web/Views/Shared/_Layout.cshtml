@@ -3,7 +3,9 @@
     var menu = new (string Controller, string Text, bool Visible)[]
     {
         ("Home", "Tổng quan", true),
-        ("ThiSinh", "Thí sinh", User.Can("ThiSinh.Xem"))
+        ("ThiSinh", "Thí sinh", User.Can("ThiSinh.Xem")),
+        ("ChungChi", "Chứng chỉ", User.Can("ChungChi.Xem")),
+        ("KyThi", "Kỳ thi", User.Can("KyThi.Xem"))
     };
 }
 <!DOCTYPE html>

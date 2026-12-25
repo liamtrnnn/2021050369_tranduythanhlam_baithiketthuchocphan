@@ -1,0 +1,51 @@
+@model SaveKyThiCommand
+@{
+    var isNew = Model.Id == 0;
+    var chungChis = (List<LookupDto>)ViewBag.ChungChis;
+}
+<form data-ajax method="post" novalidate action="@Url.Action(isNew ? "Create" : "Edit", new { id = isNew ? (int?)null : Model.Id })">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h5 class="modal-title">@(isNew ? "Thêm kỳ thi" : "Cập nhật kỳ thi")</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger d-none" data-form-error></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã kỳ thi</label>
+                <input class="form-control" value="@(Model.MaKyThi ?? "Tự động sinh")" disabled />
+            </div>
+            <div class="col-md-8">
+                <label asp-for="TenKyThi" class="form-label">Tên kỳ thi *</label>
+                <input asp-for="TenKyThi" class="form-control" maxlength="150" />
+                <div class="invalid-feedback" data-error="TenKyThi"></div>
+            </div>
+            <div class="col-md-12">
+                <label asp-for="ChungChiId" class="form-label">Chứng chỉ *</label>
+                <select asp-for="ChungChiId" class="form-select">
+                    <option value="">-- Chọn chứng chỉ --</option>
+                    @foreach (var item in chungChis)
+                    {
+                        <option value="@item.Id">@item.Text</option>
+                    }
+                </select>
+                <div class="invalid-feedback" data-error="ChungChiId"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NgayThi" class="form-label">Ngày thi *</label>
+                <input asp-for="NgayThi" class="form-control" />
+                <div class="invalid-feedback" data-error="NgayThi"></div>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="DiaDiem" class="form-label">Địa điểm</label>
+                <input asp-for="DiaDiem" class="form-control" maxlength="200" />
+                <div class="invalid-feedback" data-error="DiaDiem"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>

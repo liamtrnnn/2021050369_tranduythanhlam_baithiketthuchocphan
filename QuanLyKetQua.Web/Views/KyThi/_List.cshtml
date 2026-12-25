@@ -1,0 +1,38 @@
+@model PagedResult<KyThiDto>
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr><th>STT</th><th>Mã</th><th>Tên kỳ thi</th><th>Chứng chỉ</th><th>Ngày thi</th><th>Địa điểm</th><th>Số thí sinh</th><th></th></tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                <tr>
+                    <td>@(Model.FirstIndex + i)</td>
+                    <td><span class="badge text-bg-light">@item.MaKyThi</span></td>
+                    <td class="fw-semibold">@item.TenKyThi</td>
+                    <td>@item.TenChungChi</td>
+                    <td>@item.NgayThi.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DiaDiem</td>
+                    <td>@item.SoThiSinh</td>
+                    <td class="actions">
+                        @if (User.Can("KyThi.Sua"))
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-modal="@Url.Action("Edit", new { id = item.Id })">Sửa</button>
+                        }
+                        @if (User.Can("KyThi.Xoa"))
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-delete="@Url.Action("Delete", new { id = item.Id })" data-name="@item.TenKyThi">Xóa</button>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="8" class="text-center text-muted py-4">Không có dữ liệu.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_Pager" model="Model" />

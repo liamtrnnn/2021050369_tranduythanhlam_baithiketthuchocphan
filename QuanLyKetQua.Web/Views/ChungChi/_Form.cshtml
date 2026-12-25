@@ -1,0 +1,44 @@
+@model SaveChungChiCommand
+@{
+    var isNew = Model.Id == 0;
+}
+<form data-ajax method="post" novalidate action="@Url.Action(isNew ? "Create" : "Edit", new { id = isNew ? (int?)null : Model.Id })">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h5 class="modal-title">@(isNew ? "Thêm chứng chỉ" : "Cập nhật chứng chỉ")</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger d-none" data-form-error></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã chứng chỉ</label>
+                <input class="form-control" value="@(Model.MaChungChi ?? "Tự động sinh")" disabled />
+            </div>
+            <div class="col-md-8">
+                <label asp-for="TenChungChi" class="form-label">Tên chứng chỉ *</label>
+                <input asp-for="TenChungChi" class="form-control" maxlength="150" />
+                <div class="invalid-feedback" data-error="TenChungChi"></div>
+            </div>
+            <div class="col-md-5">
+                <label asp-for="NgonNgu" class="form-label">Ngôn ngữ *</label>
+                <input asp-for="NgonNgu" class="form-control" maxlength="50" placeholder="Tiếng Anh" />
+                <div class="invalid-feedback" data-error="NgonNgu"></div>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Bac" class="form-label">Bậc *</label>
+                <input asp-for="Bac" class="form-control" maxlength="20" placeholder="B1" />
+                <div class="invalid-feedback" data-error="Bac"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DiemDat" class="form-label">Điểm đạt (0-10) *</label>
+                <input asp-for="DiemDat" type="number" step="0.5" min="0" max="10" class="form-control" />
+                <div class="invalid-feedback" data-error="DiemDat"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>
