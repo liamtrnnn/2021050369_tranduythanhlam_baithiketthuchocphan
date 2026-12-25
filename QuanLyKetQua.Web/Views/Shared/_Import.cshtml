@@ -1,0 +1,34 @@
+@* Modal import dùng chung, nằm sẵn trong trang. ViewData["Controller"] quyết định nơi gửi file. *@
+@{
+    var target = (string)ViewData["Controller"]!;
+}
+<div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <form data-ajax data-import asp-controller="@target" asp-action="Import" method="post" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title">Import từ Excel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <a class="btn btn-sm btn-outline-success mb-3" asp-controller="@target" asp-action="Template">Tải file mẫu</a>
+                    <input type="file" name="file" accept=".xlsx" class="form-control mb-3" required />
+                    <label class="form-label fw-semibold">Khi trùng dữ liệu</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="overwrite" value="false" id="importSkip" checked />
+                        <label class="form-check-label" for="importSkip">Bỏ qua (Skip)</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="overwrite" value="true" id="importOverwrite" />
+                        <label class="form-check-label" for="importOverwrite">Ghi đè (Overwrite)</label>
+                    </div>
+                    <div data-import-result></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Import</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

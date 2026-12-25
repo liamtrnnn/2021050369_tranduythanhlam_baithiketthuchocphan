@@ -1,0 +1,8 @@
+body { background: #f5f7fb; font-size: .95rem; }
+.app-navbar { background: #1e3a8a; }
+.card { border: 0; border-radius: .75rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+.table > thead th { background: #f1f5f9; color: #475569; font-weight: 600; white-space: nowrap; }
+.table td { vertical-align: middle; }
+.actions { white-space: nowrap; text-align: right; }
+.stat-value { font-size: 2rem; font-weight: 700; color: #1e3a8a; }
+.login-card { max-width: 400px; margin: 10vh auto 0; }

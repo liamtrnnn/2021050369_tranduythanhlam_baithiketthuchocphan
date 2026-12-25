@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QuanLyKetQua.Tests/QuanLyKetQua.Tests.csproj" />
+  <Project Path="QuanLyKetQua.Web/QuanLyKetQua.Web.csproj" />
+</Solution>

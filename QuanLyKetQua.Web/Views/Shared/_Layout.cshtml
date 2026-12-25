@@ -1,0 +1,78 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var menu = new (string Controller, string Text, bool Visible)[]
+    {
+        ("Home", "Tổng quan", true),
+        ("ThiSinh", "Thí sinh", User.Can("ThiSinh.Xem"))
+    };
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kết quả thi ngoại ngữ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark app-navbar mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">Kết quả thi ngoại ngữ</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        @foreach (var item in menu.Where(x => x.Visible))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(controller == item.Controller ? "active" : "")" asp-controller="@item.Controller" asp-action="Index">@item.Text</a>
+                            </li>
+                        }
+                    </ul>
+                    <span class="navbar-text me-3">@User.Identity.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Đăng xuất</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    }
+
+    <main class="container pb-5">
+        @RenderBody()
+    </main>
+
+    <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content"></div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Xác nhận xóa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">Bạn chắc chắn muốn xóa <strong id="confirmName"></strong>?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="confirmOk">Xóa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toasts"></div>
+    <div id="antiforgery">@Html.AntiForgeryToken()</div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

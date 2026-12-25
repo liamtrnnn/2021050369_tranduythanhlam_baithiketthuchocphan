@@ -1,0 +1,31 @@
+@model ThiSinhDetailDto
+<div class="modal-header">
+    <h5 class="modal-title">@Model.ThiSinh.MaThiSinh - @Model.ThiSinh.HoTen</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+</div>
+<div class="modal-body">
+    <p class="text-muted">Ngày sinh: @Model.ThiSinh.NgaySinh.ToString("dd/MM/yyyy") · CCCD: @Model.ThiSinh.CCCD · Lớp: @(Model.ThiSinh.Lop ?? "-")</p>
+    <div class="table-responsive">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>Mã KQ</th><th>Kỳ thi</th><th>Chứng chỉ</th><th>Ngày thi</th><th>N / N / Đ / V</th><th>TB</th><th>Kết quả</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.KetQuas)
+                {
+                    <tr>
+                        <td>@item.MaKetQua</td>
+                        <td>@item.TenKyThi</td>
+                        <td>@item.Bac</td>
+                        <td>@item.NgayThi.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Nghe.ToString("0.##") / @item.Noi.ToString("0.##") / @item.Doc.ToString("0.##") / @item.Viet.ToString("0.##")</td>
+                        <td class="fw-semibold">@item.DiemTrungBinh.ToString("0.0")</td>
+                        <td><span class="badge @(item.XepLoai == KetQuaThi.Dat ? "text-bg-success" : "text-bg-danger")">@item.XepLoai</span></td>
+                    </tr>
+                }
+                @if (Model.KetQuas.Count == 0)
+                {
+                    <tr><td colspan="7" class="text-center text-muted">Chưa có kết quả thi.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+@model IPagedResult
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3" data-current-page="@Model.Page">
+    <span class="text-muted">Tổng @Model.Total bản ghi · Trang @Model.Page/@Model.TotalPages</span>
+    @if (Model.TotalPages > 1)
+    {
+        var first = Math.Max(1, Model.Page - 2);
+        var last = Math.Min(Model.TotalPages, Model.Page + 2);
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item @(Model.Page == 1 ? "disabled" : "")"><a class="page-link" href="#" data-page="1">«</a></li>
+            @for (var i = first; i <= last; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")"><a class="page-link" href="#" data-page="@i">@i</a></li>
+            }
+            <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")"><a class="page-link" href="#" data-page="@Model.TotalPages">»</a></li>
+        </ul>
+    }
+</div>

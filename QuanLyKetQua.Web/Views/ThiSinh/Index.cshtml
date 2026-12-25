@@ -1,0 +1,48 @@
+@model List<string>
+@{
+    ViewData["Title"] = "Thí sinh";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="mb-0">Danh sách thí sinh</h4>
+    <div class="d-flex gap-2">
+        @if (User.Can("ThiSinh.Import"))
+        {
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#importModal">Import Excel</button>
+        }
+        @if (User.Can("ThiSinh.Them"))
+        {
+            <button type="button" class="btn btn-primary" data-modal="@Url.Action("Create")">+ Thêm thí sinh</button>
+        }
+    </div>
+</div>
+
+<form id="filter" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-md-6"><input type="search" name="search" class="form-control" placeholder="Tìm theo mã, họ tên, CCCD..." /></div>
+        <div class="col-md-2">
+            <select name="gioiTinh" class="form-select">
+                <option value="">Mọi giới tính</option>
+                <option>Nam</option>
+                <option>Nữ</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="lop" class="form-select">
+                <option value="">Mọi lớp</option>
+                @foreach (var lop in Model)
+                {
+                    <option>@lop</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-1 d-grid"><button type="reset" class="btn btn-light">Xóa lọc</button></div>
+    </div>
+</form>
+
+<div class="card" id="list" data-url="@Url.Action("List")"></div>
+
+@if (User.Can("ThiSinh.Import"))
+{
+    <partial name="_Import" view-data='new ViewDataDictionary(ViewData) { ["Controller"] = "ThiSinh" }' />
+}

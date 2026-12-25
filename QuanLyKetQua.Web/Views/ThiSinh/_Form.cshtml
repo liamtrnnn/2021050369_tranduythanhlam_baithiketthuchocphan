@@ -1,0 +1,63 @@
+@model SaveThiSinhCommand
+@{
+    var isNew = Model.Id == 0;
+}
+<form data-ajax method="post" novalidate action="@Url.Action(isNew ? "Create" : "Edit", new { id = isNew ? (int?)null : Model.Id })">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h5 class="modal-title">@(isNew ? "Thêm thí sinh" : "Cập nhật thí sinh")</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger d-none" data-form-error></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã thí sinh</label>
+                <input class="form-control" value="@(Model.MaThiSinh ?? "Tự động sinh")" disabled />
+            </div>
+            <div class="col-md-8">
+                <label asp-for="HoTen" class="form-label">Họ tên *</label>
+                <input asp-for="HoTen" class="form-control" maxlength="100" />
+                <div class="invalid-feedback" data-error="HoTen"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NgaySinh" class="form-label">Ngày sinh *</label>
+                <input asp-for="NgaySinh" class="form-control" />
+                <div class="invalid-feedback" data-error="NgaySinh"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="GioiTinh" class="form-label">Giới tính *</label>
+                <select asp-for="GioiTinh" class="form-select">
+                    <option value="">-- Chọn --</option>
+                    <option>Nam</option>
+                    <option>Nữ</option>
+                </select>
+                <div class="invalid-feedback" data-error="GioiTinh"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="CCCD" class="form-label">CCCD *</label>
+                <input asp-for="CCCD" class="form-control" maxlength="12" inputmode="numeric" />
+                <div class="invalid-feedback" data-error="CCCD"></div>
+            </div>
+            <div class="col-md-5">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <div class="invalid-feedback" data-error="Email"></div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SoDienThoai" class="form-label">Số điện thoại</label>
+                <input asp-for="SoDienThoai" class="form-control" maxlength="11" />
+                <div class="invalid-feedback" data-error="SoDienThoai"></div>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Lop" class="form-label">Lớp</label>
+                <input asp-for="Lop" class="form-control" maxlength="30" />
+                <div class="invalid-feedback" data-error="Lop"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>
