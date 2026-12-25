@@ -22,7 +22,7 @@
             </div>
             <div class="col-md-4">
                 <label asp-for="NgaySinh" class="form-label">Ngày sinh *</label>
-                <input asp-for="NgaySinh" class="form-control" />
+                <input type="date" name="NgaySinh" id="NgaySinh" class="form-control" value="@Model.NgaySinh?.ToString("yyyy-MM-dd")" />
                 <div class="invalid-feedback" data-error="NgaySinh"></div>
             </div>
             <div class="col-md-4">
