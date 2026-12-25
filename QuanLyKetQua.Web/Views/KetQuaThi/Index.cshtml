@@ -1,0 +1,58 @@
+@model List<LookupDto>
+@{
+    ViewData["Title"] = "Kết quả thi";
+    var chungChis = (List<LookupDto>)ViewBag.ChungChis;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="mb-0">Kết quả thi</h4>
+    <div class="d-flex gap-2">
+        @if (User.Can("KetQuaThi.Import"))
+        {
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#importModal">Import Excel</button>
+        }
+        @if (User.Can("KetQuaThi.Them"))
+        {
+            <button type="button" class="btn btn-primary" data-modal="@Url.Action("Create")">+ Nhập kết quả</button>
+        }
+    </div>
+</div>
+
+<form id="filter" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-md-3"><input type="search" name="search" class="form-control" placeholder="Mã, họ tên, CCCD..." /></div>
+        <div class="col-md-3">
+            <select name="kyThiId" class="form-select">
+                <option value="">Mọi kỳ thi</option>
+                @foreach (var item in Model)
+                {
+                    <option value="@item.Id">@item.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="chungChiId" class="form-select">
+                <option value="">Mọi chứng chỉ</option>
+                @foreach (var item in chungChis)
+                {
+                    <option value="@item.Id">@item.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="xepLoai" class="form-select">
+                <option value="">Mọi xếp loại</option>
+                <option>@KetQuaThi.Dat</option>
+                <option>@KetQuaThi.KhongDat</option>
+            </select>
+        </div>
+        <div class="col-md-1 d-grid"><button type="reset" class="btn btn-light">Xóa lọc</button></div>
+    </div>
+</form>
+
+<div class="card" id="list" data-url="@Url.Action("List")"></div>
+
+@if (User.Can("KetQuaThi.Import"))
+{
+    <partial name="_Import" view-data='new ViewDataDictionary(ViewData) { ["Controller"] = "KetQuaThi" }' />
+}

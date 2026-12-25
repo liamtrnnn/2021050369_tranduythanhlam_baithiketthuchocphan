@@ -1,0 +1,42 @@
+@model PagedResult<KetQuaThiDto>
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr><th>STT</th><th>Mã</th><th>Thí sinh</th><th>Kỳ thi</th><th>Chứng chỉ</th><th>Nghe</th><th>Nói</th><th>Đọc</th><th>Viết</th><th>TB</th><th>Xếp loại</th><th></th></tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                <tr>
+                    <td>@(Model.FirstIndex + i)</td>
+                    <td><span class="badge text-bg-light">@item.MaKetQua</span></td>
+                    <td><div class="fw-semibold">@item.HoTen</div><small class="text-muted">@item.MaThiSinh</small></td>
+                    <td><div>@item.TenKyThi</div><small class="text-muted">@item.MaKyThi · @item.NgayThi.ToString("dd/MM/yyyy")</small></td>
+                    <td title="@item.TenChungChi">@item.Bac</td>
+                    <td>@item.Nghe.ToString("0.##")</td>
+                    <td>@item.Noi.ToString("0.##")</td>
+                    <td>@item.Doc.ToString("0.##")</td>
+                    <td>@item.Viet.ToString("0.##")</td>
+                    <td class="fw-bold">@item.DiemTrungBinh.ToString("0.0")</td>
+                    <td><span class="badge @(item.XepLoai == KetQuaThi.Dat ? "text-bg-success" : "text-bg-danger")">@item.XepLoai</span></td>
+                    <td class="actions">
+                        @if (User.Can("KetQuaThi.Sua"))
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-modal="@Url.Action("Edit", new { id = item.Id })">Sửa</button>
+                        }
+                        @if (User.Can("KetQuaThi.Xoa"))
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-delete="@Url.Action("Delete", new { id = item.Id })" data-name="@item.MaKetQua">Xóa</button>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="12" class="text-center text-muted py-4">Không có dữ liệu.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_Pager" model="Model" />

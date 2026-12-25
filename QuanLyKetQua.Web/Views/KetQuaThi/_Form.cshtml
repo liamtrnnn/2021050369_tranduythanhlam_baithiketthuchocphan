@@ -1,0 +1,68 @@
+@model SaveKetQuaThiCommand
+@{
+    var isNew = Model.Id == 0;
+    var lookups = (KetQuaThiLookups)ViewBag.Lookups;
+    var scores = new (string Name, string Label, decimal? Value)[]
+    {
+        ("Nghe", "Nghe", Model.Nghe),
+        ("Noi", "Nói", Model.Noi),
+        ("Doc", "Đọc", Model.Doc),
+        ("Viet", "Viết", Model.Viet)
+    };
+}
+<form data-ajax method="post" novalidate action="@Url.Action(isNew ? "Create" : "Edit", new { id = isNew ? (int?)null : Model.Id })">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h5 class="modal-title">@(isNew ? "Nhập kết quả thi" : "Cập nhật kết quả thi")</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger d-none" data-form-error></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã kết quả</label>
+                <input class="form-control" value="@(Model.MaKetQua ?? "Tự động sinh")" disabled />
+            </div>
+            <div class="col-md-8">
+                <label asp-for="ThiSinhId" class="form-label">Thí sinh *</label>
+                <select asp-for="ThiSinhId" class="form-select">
+                    <option value="">-- Chọn thí sinh --</option>
+                    @foreach (var item in lookups.ThiSinhs)
+                    {
+                        <option value="@item.Id">@item.Text</option>
+                    }
+                </select>
+                <div class="invalid-feedback" data-error="ThiSinhId"></div>
+            </div>
+            <div class="col-12">
+                <label asp-for="KyThiId" class="form-label">Kỳ thi *</label>
+                <select asp-for="KyThiId" class="form-select">
+                    <option value="">-- Chọn kỳ thi --</option>
+                    @foreach (var item in lookups.KyThis)
+                    {
+                        <option value="@item.Id">@item.Text</option>
+                    }
+                </select>
+                <div class="invalid-feedback" data-error="KyThiId"></div>
+            </div>
+            @foreach (var score in scores)
+            {
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="@score.Name">@score.Label *</label>
+                    <input type="number" step="0.25" min="0" max="10" class="form-control" id="@score.Name" name="@score.Name" value="@score.Value?.ToString("0.##")" />
+                    <div class="invalid-feedback" data-error="@score.Name"></div>
+                </div>
+            }
+            <div class="col-12">
+                <label asp-for="GhiChu" class="form-label">Ghi chú</label>
+                <textarea asp-for="GhiChu" class="form-control" rows="2" maxlength="500"></textarea>
+                <div class="invalid-feedback" data-error="GhiChu"></div>
+            </div>
+        </div>
+        <div class="form-text mt-2">Điểm trung bình (làm tròn 0,5) và xếp loại được tính tự động.</div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>
