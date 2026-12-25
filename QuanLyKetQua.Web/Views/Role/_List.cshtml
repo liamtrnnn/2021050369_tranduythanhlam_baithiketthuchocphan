@@ -1,0 +1,27 @@
+@model PagedResult<RoleDto>
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>STT</th><th>Tên role</th><th>Số quyền</th><th>Số người dùng</th><th></th></tr></thead>
+        <tbody>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                var isAdmin = item.Name == Permissions.AdminRole;
+                <tr>
+                    <td>@(Model.FirstIndex + i)</td>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td>@(isAdmin ? "Toàn quyền" : item.SoQuyen.ToString())</td>
+                    <td>@item.SoNguoiDung</td>
+                    <td class="actions">
+                        @if (!isAdmin)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-modal="@Url.Action("Edit", new { id = item.Id })">Sửa / Phân quyền</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-delete="@Url.Action("Delete", new { id = item.Id })" data-name="@item.Name">Xóa</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_Pager" model="Model" />

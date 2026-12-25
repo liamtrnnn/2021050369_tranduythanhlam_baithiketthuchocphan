@@ -6,7 +6,9 @@
         ("ThiSinh", "Thí sinh", User.Can("ThiSinh.Xem")),
         ("ChungChi", "Chứng chỉ", User.Can("ChungChi.Xem")),
         ("KyThi", "Kỳ thi", User.Can("KyThi.Xem")),
-        ("KetQuaThi", "Kết quả thi", User.Can("KetQuaThi.Xem"))
+        ("KetQuaThi", "Kết quả thi", User.Can("KetQuaThi.Xem")),
+        ("Role", "Role", User.IsInRole(Permissions.AdminRole)),
+        ("NguoiDung", "Người dùng", User.IsInRole(Permissions.AdminRole))
     };
 }
 <!DOCTYPE html>

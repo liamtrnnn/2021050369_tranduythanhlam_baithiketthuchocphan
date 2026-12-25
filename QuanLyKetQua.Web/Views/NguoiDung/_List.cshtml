@@ -1,0 +1,34 @@
+@model PagedResult<UserDto>
+<div class="table-responsive">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>STT</th><th>Email</th><th>Role</th><th></th></tr></thead>
+        <tbody>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                <tr>
+                    <td>@(Model.FirstIndex + i)</td>
+                    <td class="fw-semibold">@item.Email</td>
+                    <td>
+                        @foreach (var role in item.Roles)
+                        {
+                            <span class="badge text-bg-primary me-1">@role</span>
+                        }
+                    </td>
+                    <td class="actions">
+                        <button type="button" class="btn btn-sm btn-outline-primary" data-modal="@Url.Action("Edit", new { id = item.Id })">Sửa / Gán role</button>
+                        @if (item.Email != Permissions.AdminEmail && item.Email != User.Identity!.Name)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-delete="@Url.Action("Delete", new { id = item.Id })" data-name="@item.Email">Xóa</button>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <tr><td colspan="4" class="text-center text-muted py-4">Không có dữ liệu.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_Pager" model="Model" />

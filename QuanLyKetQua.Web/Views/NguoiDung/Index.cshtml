@@ -1,0 +1,27 @@
+@model List<string>
+@{
+    ViewData["Title"] = "Người dùng";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Người dùng và ủy quyền</h4>
+    <button type="button" class="btn btn-primary" data-modal="@Url.Action("Create")">+ Thêm người dùng</button>
+</div>
+
+<form id="filter" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-md-8"><input type="search" name="search" class="form-control" placeholder="Tìm theo email..." /></div>
+        <div class="col-md-3">
+            <select name="role" class="form-select">
+                <option value="">Mọi role</option>
+                @foreach (var role in Model)
+                {
+                    <option>@role</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-1 d-grid"><button type="reset" class="btn btn-light">Xóa lọc</button></div>
+    </div>
+</form>
+
+<div class="card" id="list" data-url="@Url.Action("List")"></div>

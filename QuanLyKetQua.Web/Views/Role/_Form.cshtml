@@ -1,0 +1,53 @@
+@model SaveRoleCommand
+@{
+    var isNew = string.IsNullOrEmpty(Model.Id);
+    string[] actions = ["Xem", "Them", "Sua", "Xoa", "Import"];
+}
+<form data-ajax method="post" novalidate action="@Url.Action(isNew ? "Create" : "Edit", new { id = Model.Id })">
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h5 class="modal-title">@(isNew ? "Thêm role" : "Cập nhật role")</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-danger d-none" data-form-error></div>
+        <label asp-for="Name" class="form-label">Tên role *</label>
+        <input asp-for="Name" class="form-control" maxlength="50" />
+        <div class="invalid-feedback" data-error="Name"></div>
+
+        <table class="table table-sm text-center mt-3">
+            <thead>
+                <tr>
+                    <th class="text-start">Chức năng</th>
+                    @foreach (var action in actions)
+                    {
+                        <th>@Permissions.ActionName(action)</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var module in Permissions.Modules)
+                {
+                    <tr>
+                        <td class="text-start">@module.Name</td>
+                        @foreach (var action in actions)
+                        {
+                            var value = $"{module.Key}.{action}";
+                            <td>
+                                @if (module.Actions.Contains(action))
+                                {
+                                    <input type="checkbox" class="form-check-input" name="Permissions" value="@value" checked="@Model.Permissions.Contains(value)" aria-label="@value" />
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="form-text">Muốn Thêm/Sửa/Xóa/Import cần tick cả quyền Xem.</div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </div>
+</form>
